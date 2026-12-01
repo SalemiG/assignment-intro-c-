@@ -10,9 +10,19 @@ class Program
 
         // Top-left corner of the room on the screen
         const int RoomRow = 1;
-        const int RoomColumn = 2;
+        const int RoomColumn = 1;
 
         const int MaxHp = 20;
+
+        // The HUD is wider than the room; the last row used is the cursor's on exit
+        const int MinWidth = 40;
+        const int MinHeight = RoomRow + Rows + 3;
+
+        if (Console.WindowWidth < MinWidth || Console.WindowHeight < MinHeight)
+        {
+            Console.WriteLine($"Terminal too small: {Console.WindowWidth}x{Console.WindowHeight}, at least {MinWidth}x{MinHeight} required.");
+            return;
+        }
 
         // The map holds only walls and floor, never the player
         char[,] map = new char[Rows, Columns];

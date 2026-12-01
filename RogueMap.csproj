@@ -7,4 +7,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- Separate project in a subfolder -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);TicTacToe/**</DefaultItemExcludes>
+  </PropertyGroup>
+
 </Project>
